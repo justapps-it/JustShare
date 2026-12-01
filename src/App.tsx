@@ -81,7 +81,7 @@ export default function App() {
       <div className="app">
         <header className="top">
           <a className="brand" href="/">
-            <img src="/favicon.svg?v=1" alt="" width="32" height="32" />
+            <img src="/favicon.svg?v=2" alt="" width="32" height="32" />
             <span>JustShare</span>
           </a>
           <nav className="top-actions">
@@ -164,7 +164,7 @@ export default function App() {
           {android && (
             <section className="android" id="android">
               <div className="android-card">
-                <img className="android-icon" src="/icons/icon-192.png?v=1" alt="" width="96" height="96" />
+                <img className="android-icon" src="/icons/icon-192.png?v=2" alt="" width="96" height="96" />
                 <div className="android-body">
                   <span className="android-badge">
                     {t('appBadge')} · v{android.version}
