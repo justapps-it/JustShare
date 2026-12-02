@@ -8,15 +8,7 @@ import { detectLang, I18n, translator, type Lang } from './i18n';
 import { store, useStore } from './store';
 
 const REPO = 'https://github.com/justapps-it/Just-share';
-type Theme = 'light' | 'dark' | 'auto';
 
-function pref(key: string, fallback: string) {
-  try {
-    return localStorage.getItem(key) || fallback;
-  } catch {
-    return fallback;
-  }
-}
 function savePref(key: string, v: string) {
   try {
     localStorage.setItem(key, v);
@@ -51,7 +43,6 @@ export default function App() {
     setLangState(l);
     savePref('justshare-lang', l);
   }, []);
-  const [theme, setTheme] = useState<Theme>(() => pref('justshare-theme', 'auto') as Theme);
   const st = useStore();
   const android = useAndroidRelease();
   const [qr, setQr] = useState<'send' | 'receive' | null>(null);
@@ -62,27 +53,24 @@ export default function App() {
     document.documentElement.lang = lang;
   }, [lang]);
   useEffect(() => {
-    if (theme === 'auto') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
-    savePref('justshare-theme', theme);
-  }, [theme]);
+    // Just UI is dark only.
+    document.documentElement.dataset.theme = 'dark';
+  }, []);
   useEffect(() => {
     store.start();
     void takeShared().then((f) => f && setPending(f));
   }, []);
 
-  const toggleTheme = () => {
-    const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
-    setTheme(dark ? 'light' : 'dark');
-  };
 
   return (
     <I18n.Provider value={{ lang, t, setLang }}>
       <div className="app">
         <header className="top">
           <a className="brand" href="/">
-            <img src="/favicon.svg?v=2" alt="" width="32" height="32" />
-            <span>JustShare</span>
+            <img src="/icons/just-share.svg?v=5" alt="" width="36" height="36" />
+            <span className="wordmark">
+              <span>just </span>Share
+            </span>
           </a>
           <nav className="top-actions">
             {android && (
@@ -96,11 +84,6 @@ export default function App() {
             </a>
             <button className="icon-btn" onClick={() => setLang(lang === 'it' ? 'en' : 'it')} aria-label={t('language')} title={t('language')}>
               <span className="lang">{lang === 'it' ? 'EN' : 'IT'}</span>
-            </button>
-            <button className="icon-btn" onClick={toggleTheme} aria-label={t('theme')} title={t('theme')}>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" fill="currentColor" />
-              </svg>
             </button>
             <a className="icon-btn" href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
               <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
